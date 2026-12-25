@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<div class="pair"><div>{% include 'comments.html' %}</div>
+{% if g.user and items %}<form method="post" class="panel" id="form">{{ token() }}<h2>Залишити відгук</h2>
+<label>Товар<select name="pid">{% for p in items %}<option value="{{ p.id }}" {{ 'selected' if request.args.get('pid')==p.id|string }}>{{ p.name }}</option>{% endfor %}</select></label>
+<label>Оцінка<select name="rating">{% for n in range(5,0,-1) %}<option value="{{ n }}">{{ n }} з 5</option>{% endfor %}</select></label>
+<label>Коментар<textarea name="comment" required maxlength="1000"></textarea></label><button>Додати відгук</button></form>
+{% elif not g.user %}<a href="/login">Увійдіть, щоб залишити відгук →</a>{% endif %}</div>{% endblock %}

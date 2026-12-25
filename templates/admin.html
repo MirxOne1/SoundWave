@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}<h1>Панель адміністратора</h1>
+<div class="pair"><div>{% for item in items %}<article><h3>{{ item.name }} · {{ item.price }} ₴</h3>
+<form class="remove" method="post" action="/admin">{{ token() }}<input type="hidden" name="id" value="{{ item.id }}"><input type="hidden" name="action" value="delete">
+<a href="/admin?id={{ item.id }}#edit">Редагувати</a> <button type="button" data-title="{{ item.name }}">Видалити</button></form></article>{% endfor %}</div>
+<form id="edit" method="post" action="/admin" class="panel">{{ token() }}<h2>{{ 'Редагувати' if p else 'Додати товар' }}</h2>
+{% if p %}<input type="hidden" name="id" value="{{ p.id }}">{% endif %}
+<label>Назва<input name="name" maxlength="100" value="{{ p.name if p }}" required></label>
+<label>Категорія<select name="category">{% for c in cats %}<option {{ 'selected' if p and p.category==c }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Ціна, ₴<input type="number" name="price" min="1" max="10000000" value="{{ p.price if p }}" required></label>
+<label>Опис<textarea name="description" maxlength="2000" required>{{ p.description if p }}</textarea></label>
+<label>Характеристики<textarea name="specs" maxlength="2000" required>{{ p.specs if p }}</textarea></label>
+<button>Зберегти</button><a href="/admin">Очистити</a></form></div>
+<dialog><h2>Видалити товар?</h2><p id="target"></p><p>Відгуки про нього теж буде видалено.</p><button id="cancel">Скасувати</button> <button id="yes">Видалити товар</button></dialog>{% endblock %}

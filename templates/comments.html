@@ -1,0 +1,1 @@
+<h2>Відгуки ({{ reviews|length }})</h2>{% for r in reviews %}<article><small>{{ r.title }} · {{ '★'*r.rating }}</small><h3>{{ r.name }}</h3><p>{{ r.comment }}</p></article>{% else %}<p>Відгуків поки немає.</p>{% endfor %}

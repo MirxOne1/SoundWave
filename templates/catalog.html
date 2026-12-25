@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+{% if request.path=='/' %}<section class="hero"><small>МУЗИЧНІ ІНСТРУМЕНТИ</small><h1>Знайди свій звук.</h1>
+<p>Інструменти та обладнання для музикантів. Від першої ноти до великої сцени.</p>
+<a class="btn" href="/catalog">До каталогу ↗</a></section>{% endif %}
+<h2>Каталог інструментів</h2>
+<form class="filters" action="/catalog">
+<select aria-label="Категорія" name="cat"><option value="">Усі товари</option>{% for c in cats %}<option {{ 'selected' if c==cat }}>{{ c }}</option>{% endfor %}</select>
+<input type="search" name="q" value="{{ q }}" placeholder="Пошук інструментів" aria-label="Пошук інструментів"><button>Знайти</button><a href="/catalog">Скинути</a></form>
+<p>Знайдено товарів: {{ items|length }}</p>
+<div class="grid">{% for p in items %}<article>{% include 'art.html' %}<small>{{ p.category }}</small>
+<h3>{{ p.name }}</h3><p>{{ '{:,}'.format(p.price).replace(',',' ') }} ₴</p>
+<a href="{{ url_for('detail',pid=p.id) }}">Детальніше ↗</a></article>{% else %}<p>Спробуйте іншу назву або категорію.</p>{% endfor %}</div>{% endblock %}

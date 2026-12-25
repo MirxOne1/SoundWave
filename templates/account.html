@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<form class="panel" method="post">{{ token() }}
+<h2>{{ 'Реєстрація' if new else 'Вхід' }}</h2>
+{% if new %}<label>Ім’я<input name="name" maxlength="60" required></label>{% endif %}
+<label>Електронна пошта<input type="email" name="email" required></label>
+<label>Пароль (від 8 символів)<input type="password" name="password" minlength="8" maxlength="128" required></label>
+{% if new %}<label>Підтвердження пароля<input type="password" name="confirm" required></label>{% endif %}
+<button>{{ 'Зареєструватися' if new else 'Увійти' }}</button>
+<a href="{{ '/login' if new else '/register' }}">{{ 'Увійти' if new else 'Зареєструватися' }}</a></form>{% endblock %}

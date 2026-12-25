@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundWave • Музичні інструменти</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+<script defer src="{{ url_for('static',filename='main.js') }}"></script></head>
+<body>{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+<header><a class="brand" href="/">▥ SoundWave</a><button id="menu" aria-expanded="false" aria-controls="nav">☰ Меню</button>
+<nav id="nav"><a href="/">Головна</a><a href="/catalog">Каталог</a><a href="/reviews">Відгуки</a><a href="#contacts">Контакти</a>
+{% if g.user %}{% if g.user.is_admin %}<a href="/admin">Адмін</a>{% endif %}
+<form method="post" action="/logout">{{ token() }}<button>Вийти · {{ g.user.name }}</button></form>
+{% else %}<a class="btn" href="/login">Вхід</a>{% endif %}</nav></header>
+<main>{% for msg in get_flashed_messages() %}<p role="alert">{{ msg }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer id="contacts">© 2026 SoundWave · Навчальний проєкт · Контакти (приклад) — hello@soundwave.example</footer></body></html>

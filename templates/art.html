@@ -1,0 +1,12 @@
+<svg viewBox="0 0 300 200" role="img" aria-label="{{ p.category }}" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="200" rx="15" fill="#e8e7df"/><circle cx="150" cy="100" r="84" fill="#c4ed55"/>
+<g stroke="#161816" stroke-width="4" fill="#242623">
+{% if p.category=='Гітари' %}
+<g transform="rotate(52 150 100)"><path d="M147 92L143 -5H157L153 92M123 74Q90 91 114 118C130 139 81 149 113 186Q149 212 186 186C221 144 168 141 185 117Q203 88 177 77Q167 112 123 74Z"/><path stroke="#fff" d="M150 3V163M133 145H167M133 117H167"/></g>
+{% elif p.category=='Клавішні' %}
+<g transform="rotate(-14 150 100)"><rect x="29" y="50" width="242" height="100" rx="6"/>{% for i in range(15) %}<rect x="{{37+i*15}}" y="83" width="15" height="59" fill="white" stroke-width="1"/>{% endfor %}{% for i in range(14) if i%7 not in [2,6] %}<rect x="{{48+i*15}}" y="83" width="8" height="30"/>{% endfor %}</g>
+{% elif p.category=='Ударні' %}
+<path d="M56 54V161M239 43V161M40 171L56 145L72 171M223 171L239 145L255 171" fill="none"/><ellipse cx="56" cy="54" rx="40" ry="5"/><ellipse cx="239" cy="43" rx="40" ry="5"/><rect x="93" y="47" width="50" height="44"/><rect x="151" y="47" width="50" height="44"/><circle cx="150" cy="132" r="53"/><circle cx="150" cy="132" r="45" stroke="white"/>
+{% else %}
+<rect x="27" y="60" width="246" height="85" rx="10" stroke="#cc3e28" stroke-width="9"/>{% for x in [63,120,215] %}<circle cx="{{ x }}" cy="102" r="{{ 24 if x==215 else 16 }}" stroke="white"/>{% endfor %}<path d="M215 79V95" stroke="white"/>
+{% endif %}</g></svg>

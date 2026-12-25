@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/catalog">← До каталогу</a><section class="pair">{% include 'art.html' %}<div><small>{{ p.category }}</small>
+<h1>{{ p.name }}</h1><h2>{{ p.price }} ₴</h2><h3>Опис</h3><p>{{ p.description }}</p><h3>Характеристики</h3><p>{{ p.specs }}</p>
+<a class="btn" href="/reviews?pid={{ p.id }}#form">Залишити відгук</a></div></section>
+{% include 'comments.html' %}{% endblock %}
