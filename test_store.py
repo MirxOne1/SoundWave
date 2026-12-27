@@ -10,7 +10,12 @@ class Database(unittest.TestCase):
         conn.execute("PRAGMA foreign_keys=ON")
         for name in ["schema.sql", "demo.sql"]:
             conn.executescript(Path(__file__).with_name(name).read_text(encoding="utf8"))
-        self.assertEqual(conn.execute("SELECT count(*) FROM products").fetchone()[0], 4)
+        self.assertEqual(conn.execute("SELECT count(*) FROM products").fetchone()[0], 12)
+        from update_catalog import extend
+        conn.execute("DELETE FROM products WHERE id>4")
+        extend(conn)
+        extend(conn)
+        self.assertEqual([r[0] for r in conn.execute("SELECT count(*) FROM products GROUP BY category")], [3]*4)
         conn.execute("INSERT INTO users(name,email,password_hash) VALUES('A','a@test.local','test')")
         conn.execute("INSERT INTO reviews(user_id,product_id,rating,comment) VALUES(1,1,5,'ok')")
         with self.assertRaises(sqlite3.IntegrityError):
@@ -28,6 +33,12 @@ class Site(unittest.TestCase):
             client = app.test_client()
             runner = app.test_cli_runner()
             self.assertEqual(runner.invoke(args=["demo"]).exit_code, 0)
+
+            import re
+            photos = re.findall(r'/static/photos/[^"]+png', client.get('/catalog').get_data(as_text=True))
+            self.assertEqual(len(set(photos)), 12)
+            for photo in photos:
+                self.assertTrue(Path(__file__).with_name("static").joinpath("photos", Path(photo).name).is_file())
 
             def post(path, **data):
                 with client.session_transaction() as s:
@@ -48,6 +59,6 @@ class Site(unittest.TestCase):
             post("/login", email=email, password=pw)
             fields = dict(category="Гітари", description="Demo", specs="Demo", price=100)
             self.assertIn(b"TestItem", post("/admin", name="TestItem", **fields).data)
-            self.assertIn(b"Changed", post("/admin", id=5, name="Changed", **fields).data)
-            self.assertNotIn(b"Changed", post("/admin", id=5, action="delete").data)
+            self.assertIn(b"Changed", post("/admin", id=13, name="Changed", **fields).data)
+            self.assertNotIn(b"Changed", post("/admin", id=13, action="delete").data)
 

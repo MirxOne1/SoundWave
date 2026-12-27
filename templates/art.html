@@ -1,3 +1,20 @@
+{% set photos = {
+  "Fender Player Stratocaster": "fender",
+  "Yamaha PSR-E373": "psr",
+  "Tama Imperialstar": "tama",
+  "Focusrite Scarlett 2i2": "scarlett",
+  "Yamaha Pacifica 112V": "pacifica",
+  "Ibanez GRG121DX": "ibanez",
+  "Casio CT-S1": "casio",
+  "Roland FP-10": "fp10",
+  "Roland TD-07DMK": "td07",
+  "Alesis Nitro Max Kit": "nitro",
+  "Audio-Technica AT2020": "at2020",
+  "Beyerdynamic DT 770 Pro 80 Ohm": "dt770"
+} %}
+{% if p.name in photos %}
+<img class="product-photo" src="{{ url_for('static', filename='photos/' ~ photos[p.name] ~ '.png') }}" alt="{{ p.name }}">
+{% else %}
 <svg viewBox="0 0 300 200" role="img" aria-label="{{ p.category }}" xmlns="http://www.w3.org/2000/svg">
 <rect width="300" height="200" rx="15" fill="#e8e7df"/><circle cx="150" cy="100" r="84" fill="#c4ed55"/>
 <g stroke="#161816" stroke-width="4" fill="#242623">
@@ -10,3 +27,5 @@
 {% else %}
 <rect x="27" y="60" width="246" height="85" rx="10" stroke="#cc3e28" stroke-width="9"/>{% for x in [63,120,215] %}<circle cx="{{ x }}" cy="102" r="{{ 24 if x==215 else 16 }}" stroke="white"/>{% endfor %}<path d="M215 79V95" stroke="white"/>
 {% endif %}</g></svg>
+
+{% endif %}
